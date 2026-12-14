@@ -1,0 +1,2341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07140e">
+<title>SRI LANKA | THE VICTORY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #06130d;
+  --bg2: #0b1d14;
+  --green: #0b3923;
+  --green2: #12643b;
+  --gold: #e8c66d;
+  --gold2: #ffe8a2;
+  --white: #f8f7f1;
+  --muted: #a8b5aa;
+  --line: rgba(255,255,255,.11);
+  --glass: rgba(255,255,255,.055);
+  --radius: 22px;
+  --font: 'Outfit','Noto Sans Sinhala',sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold);
+  color: #07140e;
+}
+
+/* BACKGROUND */
+
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(18,100,59,.17), transparent 40%),
+    radial-gradient(ellipse at 85% 70%, rgba(232,198,109,.08), transparent 38%),
+    #06130d;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.container {
+  width: min(1180px, calc(100% - 44px));
+  margin: auto;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 57px);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -1.8px;
+  margin-top: 15px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 590px;
+  line-height: 1.8;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 500;
+  padding: 17px 0;
+  transition: .35s;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(5,17,11,.92);
+  backdrop-filter: blur(18px);
+  border-color: var(--line);
+  padding: 11px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(232,198,109,.55);
+  border-radius: 13px;
+  color: var(--gold);
+  font-size: 22px;
+  background: rgba(232,198,109,.08);
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.brand-sub {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: #d5ded7;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.language-button {
+  border: 1px solid rgba(232,198,109,.45);
+  color: var(--gold);
+  background: rgba(232,198,109,.08);
+  border-radius: 50px;
+  padding: 9px 15px;
+  font-weight: 800;
+  font-size: 11px;
+  transition: .25s;
+}
+
+.language-button:hover {
+  background: var(--gold);
+  color: #07140e;
+}
+
+.menu-button {
+  width: 40px;
+  height: 40px;
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: white;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 790px;
+  height: 100svh;
+  max-height: 1000px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #07140e;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(90deg, rgba(3,14,8,.96) 0%, rgba(3,14,8,.76) 38%, rgba(3,14,8,.22) 100%),
+    linear-gradient(0deg, #06130d 0%, transparent 42%, rgba(0,0,0,.2) 100%),
+    url("https://srilankacricket.lk/storage/2024/11/Pallekele-Ground_Sri-Lanka-Flag__DSC9746x.jpg");
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.06);
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.15); }
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(232,198,109,.15), transparent 35%),
+    linear-gradient(180deg, transparent 70%, #06130d 100%);
+}
+
+.hero-content {
+  padding-top: 75px;
+  max-width: 760px;
+  position: relative;
+  z-index: 2;
+  animation: heroReveal 1.1s ease both;
+}
+
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold2);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0ca70;
+  box-shadow: 0 0 14px #f0ca70;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; transform: scale(.7); }
+}
+
+.hero h1 {
+  margin-top: 28px;
+  font-size: clamp(56px, 9.5vw, 118px);
+  line-height: .91;
+  letter-spacing: -5px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 .victory-word {
+  color: var(--gold);
+  text-shadow: 0 8px 40px rgba(232,198,109,.22);
+}
+
+.hero-line {
+  width: 90px;
+  height: 3px;
+  background: var(--gold);
+  margin: 30px 0 22px;
+}
+
+.hero-description {
+  color: rgba(255,255,255,.82);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 15px 23px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  transition: .3s;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  color: #08140d;
+  background: linear-gradient(120deg, #e7c16a, #ffe9a9);
+  box-shadow: 0 9px 30px rgba(232,198,109,.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(232,198,109,.3);
+}
+
+.btn-outline {
+  border-color: rgba(255,255,255,.38);
+  color: white;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #07140e;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,.65);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scroll-line {
+  width: 42px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* FLAG */
+
+.flag-section {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0;
+  background: linear-gradient(90deg, #0a2517, #123d27, #0a2517);
+  border-top: 1px solid rgba(232,198,109,.2);
+  border-bottom: 1px solid rgba(232,198,109,.2);
+}
+
+.flag-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.flag-waving {
+  width: 74px;
+  height: 48px;
+  object-fit: cover;
+  transform-origin: left center;
+  animation: flagWave 2.7s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.4));
+}
+
+@keyframes flagWave {
+  0%,100% { transform: perspective(180px) rotateY(0deg) skewY(0deg); }
+  50% { transform: perspective(180px) rotateY(-19deg) skewY(2deg); }
+}
+
+.flag-text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--gold2);
+}
+
+/* VICTORY */
+
+.section {
+  padding: 110px 0;
+  position: relative;
+}
+
+.victory-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.score-panel {
+  position: relative;
+  padding: 35px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(145deg, rgba(19,65,41,.8), rgba(8,25,16,.95));
+  border: 1px solid rgba(232,198,109,.25);
+  box-shadow: 0 25px 80px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+.score-panel::before {
+  content: "VICTORY";
+  position: absolute;
+  right: -5px;
+  top: 5px;
+  font-size: 70px;
+  font-weight: 900;
+  color: rgba(255,255,255,.025);
+  letter-spacing: -5px;
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.match-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.win-label {
+  border: 1px solid rgba(111,218,143,.35);
+  background: rgba(66,180,103,.1);
+  color: #83e6a1;
+  padding: 7px 12px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.team-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.team-flag {
+  width: 47px;
+  height: 31px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.team-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.team-overs {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.score-number {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.score-number small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.match-result {
+  margin-top: 24px;
+  text-align: center;
+  padding: 17px;
+  background: rgba(232,198,109,.09);
+  border: 1px solid rgba(232,198,109,.2);
+  border-radius: 12px;
+  color: var(--gold2);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.match-date {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 17px;
+  letter-spacing: 1px;
+}
+
+.victory-copy h2 {
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 15px 0 20px;
+}
+
+.victory-copy p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.victory-stats {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.v-stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.v-stat span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* PLAYERS */
+
+.players-section {
+  background: linear-gradient(180deg, transparent, rgba(16,50,32,.35), transparent);
+}
+
+.center-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.center-heading .section-description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.player-card {
+  position: relative;
+  min-height: 280px;
+  border-radius: 19px;
+  overflow: hidden;
+  padding: 30px;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(135deg, #123b27, #08180f);
+  transition: .35s;
+}
+
+.player-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(232,198,109,.5);
+}
+
+.player-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(2,12,7,.97), rgba(2,12,7,.08)),
+    radial-gradient(circle at 80% 20%, rgba(232,198,109,.2), transparent 35%);
+}
+
+.player-card::after {
+  content: "★";
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  color: rgba(232,198,109,.35);
+  font-size: 35px;
+}
+
+.player-card-content {
+  width: 100%;
+}
+
+.player-role {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.player-name {
+  font-size: 27px;
+  font-weight: 900;
+  margin-top: 8px;
+}
+
+.player-runs {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.player-runs strong {
+  font-size: 48px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.player-runs span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.player-note {
+  color: #d4ded5;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* MOMENTS */
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.moment-main {
+  min-height: 340px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(0deg, rgba(3,14,8,.96), rgba(3,14,8,.08)),
+    url("https://www.bcci.tv/_next/image?q=75&url=%2Fcms%2Fphotos%2Fgalleries%2Fmaster%2F4feARvnEvTtYNgoPd6MzXB%2F8c2baf449b8c0dbb66e65488.webp&w=3840") center/cover;
+  border: 1px solid var(--line);
+}
+
+.moment-main h3 {
+  font-size: 31px;
+  font-weight: 900;
+  margin-top: 10px;
+}
+
+.moment-main p {
+  color: #d1d9d2;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-top: 8px;
+}
+
+.moment-side {
+  display: grid;
+  gap: 20px;
+}
+
+.moment-small {
+  padding: 25px;
+  border: 1px solid rgba(232,198,109,.2);
+  background: linear-gradient(140deg, rgba(20,65,41,.7), rgba(7,24,15,.9));
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.moment-small strong {
+  font-size: 39px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.moment-small span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+/* OFFICIAL LINKS */
+
+.links-section {
+  background: rgba(255,255,255,.018);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.link-card {
+  padding: 28px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: .3s;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.link-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(232,198,109,.45);
+  background: rgba(232,198,109,.06);
+}
+
+.link-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(232,198,109,.1);
+  border: 1px solid rgba(232,198,109,.22);
+  border-radius: 13px;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.link-card h3 {
+  margin-top: 23px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.link-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 12px;
+  margin-top: 9px;
+  flex: 1;
+}
+
+.link-arrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 45px;
+}
+
+.gallery-item {
+  height: 235px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background: #10291b;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item::after {
+  content: "VIEW PHOTO ↗";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 15px 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,.8));
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: .3s;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(0,0,0,.94);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(100%, 1100px);
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 35px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* CELEBRATION */
+
+.celebration {
+  position: relative;
+  overflow: hidden;
+  padding: 95px 0;
+  background:
+    radial-gradient(ellipse at center, rgba(29,99,58,.35), transparent 65%),
+    #07180f;
+  border-top: 1px solid rgba(232,198,109,.2);
+  border-bottom: 1px solid rgba(232,198,109,.2);
+  text-align: center;
+}
+
+.celebration h2 {
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.05;
+}
+
+.celebration h2 span {
+  color: var(--gold);
+}
+
+.celebration p {
+  color: var(--muted);
+  margin: 20px auto 30px;
+  max-width: 550px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.celebrate-button {
+  border: 1px solid rgba(232,198,109,.6);
+  background: rgba(232,198,109,.1);
+  color: var(--gold2);
+  padding: 14px 25px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 900;
+  transition: .3s;
+}
+
+.celebrate-button:hover {
+  background: var(--gold);
+  color: #07140e;
+  transform: scale(1.05);
+}
+
+#confettiCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 55px 0 25px;
+  background: #040d08;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 35px;
+  flex-wrap: wrap;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.footer-brand span {
+  color: var(--gold);
+}
+
+.footer-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 400px;
+  margin-top: 12px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #c1cec3;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  color: #75847a;
+  font-size: 10px;
+  letter-spacing: .6px;
+}
+
+.footer-bottom strong {
+  color: var(--gold);
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 25px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1200;
+  background: #e8c66d;
+  color: #07140e;
+  padding: 13px 20px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+  text-align: center;
+  max-width: calc(100% - 30px);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .brand {
+    min-width: auto;
+  }
+
+  .victory-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .moments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .moment-side {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .links-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 680px) {
+  .container {
+    width: min(100% - 30px, 1180px);
+  }
+
+  .navbar {
+    padding: 12px 0;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 68px;
+    left: 15px;
+    right: 15px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(5,18,11,.97);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 12px;
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .nav-links a:last-child {
+    border: 0;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .language-button {
+    padding: 9px 11px;
+  }
+
+  .hero {
+    min-height: 740px;
+    height: 95svh;
+  }
+
+  .hero-image {
+    background-position: 60% center;
+  }
+
+  .hero-content {
+    padding-top: 65px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 14vw, 82px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-bottom {
+    bottom: 25px;
+    font-size: 8px;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .score-panel {
+    padding: 22px;
+  }
+
+  .team-name {
+    font-size: 13px;
+  }
+
+  .team-flag {
+    width: 39px;
+    height: 26px;
+  }
+
+  .score-number {
+    font-size: 28px;
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-card {
+    min-height: 230px;
+  }
+
+  .moment-side {
+    grid-template-columns: 1fr;
+  }
+
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .link-card {
+    min-height: 190px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 9px;
+  }
+
+  .gallery-item {
+    height: 155px;
+  }
+
+  .flag-inner {
+    gap: 12px;
+  }
+
+  .flag-waving {
+    width: 55px;
+    height: 36px;
+  }
+
+  .flag-text {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .footer-links {
+    gap: 13px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="site-background"></div>
+<div class="noise"></div>
+
+<!-- NAVIGATION -->
+
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+
+    <a href="#home" class="brand">
+      <div class="brand-mark">♛</div>
+      <div>
+        <div class="brand-name">SRI LANKA</div>
+        <span class="brand-sub">THE VICTORY</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-i18n="navHome">HOME</a>
+      <a href="#victory" data-i18n="navVictory">VICTORY</a>
+      <a href="#players" data-i18n="navPlayers">HEROES</a>
+      <a href="#moments" data-i18n="navMoments">MOMENTS</a>
+      <a href="#official" data-i18n="navOfficial">CRICKET HUB</a>
+      <a href="#gallery" data-i18n="navGallery">GALLERY</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="language-button" id="languageButton">සිංහල</button>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-image"></div>
+  <div class="hero-glow"></div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-kicker">
+        <span class="live-dot"></span>
+        <span data-i18n="heroKicker">A NIGHT TO REMEMBER</span>
+      </div>
+
+      <h1>
+        <span data-i18n="heroLine1">WE CAME.</span>
+        <span data-i18n="heroLine2">WE FOUGHT.</span>
+        <span class="victory-word" data-i18n="heroLine3">WE WON.</span>
+      </h1>
+
+      <div class="hero-line"></div>
+
+      <p class="hero-description" data-i18n="heroDescription">
+        One unforgettable victory. One proud nation. A moment that belongs to Sri Lanka.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#victory" class="btn btn-primary">
+          <span data-i18n="exploreVictory">EXPLORE THE VICTORY</span>
+          <span>↗</span>
+        </a>
+
+        <a href="https://www.bcci.tv/videos/s-ind-vs-sl-2026-1st-odi-match-highlights-icxitg"
+           target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <span>▶</span>
+          <span data-i18n="watchHighlights">WATCH HIGHLIGHTS</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container hero-bottom">
+    <div data-i18n="heroBottomLeft">13 DECEMBER 2026 · INDIA VS SRI LANKA</div>
+    <div class="scroll-indicator">
+      <span data-i18n="scrollText">SCROLL TO EXPLORE</span>
+      <span class="scroll-line"></span>
+    </div>
+  </div>
+
+</section>
+
+<!-- FLAG STRIP -->
+
+<section class="flag-section">
+  <div class="container flag-inner">
+
+    <img
+      class="flag-waving"
+      src="https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Sri_Lanka.svg"
+      alt="Sri Lankan national flag">
+
+    <div class="flag-text" data-i18n="flagText">
+      ONE TEAM · ONE NATION · ONE ROAR
+    </div>
+
+    <img
+      class="flag-waving"
+      src="https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Sri_Lanka.svg"
+      alt="Sri Lankan national flag">
+
+  </div>
+</section>
+
+<!-- VICTORY SCORE -->
+
+<section class="section" id="victory">
+
+  <div class="container victory-grid">
+
+    <div class="score-panel reveal">
+
+      <div class="score-top">
+        <span class="match-label" data-i18n="matchLabel">1ST ODI · MATCH RESULT</span>
+        <span class="win-label" data-i18n="winLabel">✓ SRI LANKA WON</span>
+      </div>
+
+      <div class="team-score">
+        <div class="team-info">
+          <img class="team-flag"
+            src="https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Sri_Lanka.svg"
+            alt="Sri Lanka flag">
+          <div>
+            <div class="team-name" data-i18n="sriLanka">SRI LANKA</div>
+            <div class="team-overs">42.1 OVERS</div>
+          </div>
+        </div>
+        <div class="score-number">345/4</div>
+      </div>
+
+      <div class="team-score">
+        <div class="team-info">
+          <img class="team-flag"
+            src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg"
+            alt="India flag">
+          <div>
+            <div class="team-name" data-i18n="india">INDIA</div>
+            <div class="team-overs">49.5 OVERS</div>
+          </div>
+        </div>
+        <div class="score-number">340</div>
+      </div>
+
+      <div class="match-result" data-i18n="matchResult">
+        SRI LANKA WON BY 6 WICKETS
+      </div>
+
+      <div class="match-date" data-i18n="matchDate">
+        13 DECEMBER 2026 · VISAKHAPATNAM
+      </div>
+
+    </div>
+
+    <div class="victory-copy reveal">
+
+      <span class="eyebrow" data-i18n="victoryEyebrow">THE MOMENT</span>
+
+      <h2 data-i18n="victoryTitle">
+        A VICTORY THAT<br>
+        WILL BE REMEMBERED.
+      </h2>
+
+      <p data-i18n="victoryDescription">
+        Sri Lanka produced a remarkable run chase against India, reaching the target with six wickets remaining. A memorable performance from the batting lineup made this a special day for Sri Lankan cricket.
+      </p>
+
+      <div class="victory-stats">
+        <div class="v-stat">
+          <strong>243</strong>
+          <span data-i18n="partnership">RUN PARTNERSHIP</span>
+        </div>
+
+        <div class="v-stat">
+          <strong>6</strong>
+          <span data-i18n="wickets">WICKETS REMAINING</span>
+        </div>
+
+        <div class="v-stat">
+          <strong>42.1</strong>
+          <span data-i18n="oversLabel">OVERS PLAYED</span>
+        </div>
+      </div>
+
+      <a href="https://www.bcci.tv/matches/237262/india-vs-sri-lanka"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-primary" style="margin-top:30px">
+        <span data-i18n="officialScorecard">OFFICIAL SCORECARD</span>
+        ↗
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- HEROES -->
+
+<section class="section players-section" id="players">
+
+  <div class="container">
+
+    <div class="center-heading reveal">
+      <span class="eyebrow" data-i18n="heroesEyebrow">THE STARS OF THE DAY</span>
+      <h2 class="section-title" data-i18n="heroesTitle">THE HEROES</h2>
+      <p class="section-description" data-i18n="heroesDescription">
+        Two incredible innings. One unforgettable partnership. A performance that helped shape the victory.
+      </p>
+    </div>
+
+    <div class="players-grid">
+
+      <article class="player-card reveal">
+        <div class="player-card-content">
+          <span class="player-role" data-i18n="batterLabel">BATTER</span>
+          <h3 class="player-name">KUSAL MENDIS</h3>
+          <div class="player-runs">
+            <strong>123</strong>
+            <span>(95 BALLS)</span>
+          </div>
+          <p class="player-note" data-i18n="kusalNote">
+            A brilliant century under pressure.
+          </p>
+        </div>
+      </article>
+
+      <article class="player-card reveal">
+        <div class="player-card-content">
+          <span class="player-role" data-i18n="batterLabel">BATTER</span>
+          <h3 class="player-name">PAVAN RATHNAYAKE</h3>
+          <div class="player-runs">
+            <strong>119</strong>
+            <span>(87 BALLS)</span>
+          </div>
+          <p class="player-note" data-i18n="pavanNote">
+            A remarkable innings in a match-winning partnership.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MATCH MOMENTS -->
+
+<section class="section" id="moments">
+
+  <div class="container">
+
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="momentsEyebrow">THE NUMBERS THAT MATTER</span>
+      <h2 class="section-title" data-i18n="momentsTitle">MOMENTS OF GLORY</h2>
+      <p class="section-description" data-i18n="momentsDescription">
+        A few numbers that tell the story of an extraordinary match.
+      </p>
+    </div>
+
+    <div class="moments-grid">
+
+      <div class="moment-main reveal">
+        <span class="eyebrow" data-i18n="partnershipMoment">THE PARTNERSHIP</span>
+        <h3 data-i18n="partnershipTitle">243 RUNS TOGETHER.</h3>
+        <p data-i18n="partnershipDescription">
+          Kusal Mendis and Pavan Rathnayake combined for a remarkable third-wicket partnership that powered Sri Lanka towards the target.
+        </p>
+      </div>
+
+      <div class="moment-side">
+
+        <div class="moment-small reveal">
+          <strong>123</strong>
+          <span data-i18n="kusalStat">KUSAL MENDIS · RUNS</span>
+        </div>
+
+        <div class="moment-small reveal">
+          <strong>119</strong>
+          <span data-i18n="pavanStat">PAVAN RATHNAYAKE · RUNS</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- OFFICIAL CRICKET LINKS -->
+
+<section class="section links-section" id="official">
+
+  <div class="container">
+
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="hubEyebrow">FOLLOW THE GAME</span>
+      <h2 class="section-title" data-i18n="hubTitle">CRICKET HUB</h2>
+      <p class="section-description" data-i18n="hubDescription">
+        Get match information, official updates, cricket news and videos directly from trusted cricket organisations.
+      </p>
+    </div>
+
+    <div class="links-grid">
+
+      <a class="link-card reveal"
+         href="https://www.icc-cricket.com/fixtures-results"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">🏏</div>
+        <h3 data-i18n="liveScoreTitle">Live Scores & Fixtures</h3>
+        <p data-i18n="liveScoreDescription">
+          Follow international cricket scores, fixtures and match results through the ICC.
+        </p>
+        <span class="link-arrow" data-i18n="visitOfficial">VISIT OFFICIAL WEBSITE ↗</span>
+      </a>
+
+      <a class="link-card reveal"
+         href="https://srilankacricket.lk/"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">🇱🇰</div>
+        <h3 data-i18n="slcTitle">Sri Lanka Cricket</h3>
+        <p data-i18n="slcDescription">
+          Official Sri Lanka Cricket announcements, news, team updates and media.
+        </p>
+        <span class="link-arrow" data-i18n="visitOfficial">VISIT OFFICIAL WEBSITE ↗</span>
+      </a>
+
+      <a class="link-card reveal"
+         href="https://www.icc-cricket.com/news"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">📰</div>
+        <h3 data-i18n="iccNewsTitle">ICC Cricket News</h3>
+        <p data-i18n="iccNewsDescription">
+          International cricket news, reports and official announcements.
+        </p>
+        <span class="link-arrow" data-i18n="visitOfficial">VISIT OFFICIAL WEBSITE ↗</span>
+      </a>
+
+      <a class="link-card reveal"
+         href="https://www.bcci.tv/"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">🏆</div>
+        <h3 data-i18n="bcciTitle">BCCI Official</h3>
+        <p data-i18n="bcciDescription">
+          Official match information, videos, galleries and Indian cricket updates.
+        </p>
+        <span class="link-arrow" data-i18n="visitOfficial">VISIT OFFICIAL WEBSITE ↗</span>
+      </a>
+
+      <a class="link-card reveal"
+         href="https://www.bcci.tv/videos/s-ind-vs-sl-2026-1st-odi-match-highlights-icxitg"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">▶</div>
+        <h3 data-i18n="highlightsTitle">Match Highlights</h3>
+        <p data-i18n="highlightsDescription">
+          Watch the official video highlights of the India vs Sri Lanka match.
+        </p>
+        <span class="link-arrow" data-i18n="watchVideo">WATCH VIDEO ↗</span>
+      </a>
+
+      <a class="link-card reveal"
+         href="https://en.wikipedia.org/wiki/Cricket_in_Sri_Lanka"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="link-icon">📖</div>
+        <h3 data-i18n="cricketHistoryTitle">Sri Lankan Cricket</h3>
+        <p data-i18n="cricketHistoryDescription">
+          Explore more about Sri Lankan cricket through this external reference.
+        </p>
+        <span class="link-arrow" data-i18n="readMore">READ MORE ↗</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+
+  <div class="container">
+
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="galleryEyebrow">CAPTURED MOMENTS</span>
+      <h2 class="section-title" data-i18n="galleryTitle">THE GALLERY</h2>
+      <p class="section-description" data-i18n="galleryDescription">
+        Selected match photographs from the official BCCI gallery.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item reveal" data-gallery="0">
+        <img loading="lazy"
+          src="https://www.bcci.tv/_next/image?q=75&url=%2Fcms%2Fphotos%2Fgalleries%2Fmaster%2F4feARvnEvTtYNgoPd6MzXB%2F08eef99b70f3ccf5c3aa3144.webp&w=3840"
+          alt="India and Sri Lanka captains">
+      </div>
+
+      <div class="gallery-item reveal" data-gallery="1">
+        <img loading="lazy"
+          src="https://www.bcci.tv/_next/image?q=75&url=%2Fcms%2Fphotos%2Fgalleries%2Fmaster%2F4feARvnEvTtYNgoPd6MzXB%2F17c4c212daabd6308460ecf5.webp&w=3840"
+          alt="Virat Kohli">
+      </div>
+
+      <div class="gallery-item reveal" data-gallery="2">
+        <img loading="lazy"
+          src="https://www.bcci.tv/_next/image?q=75&url=%2Fcms%2Fphotos%2Fgalleries%2Fmaster%2F4feARvnEvTtYNgoPd6MzXB%2F2c8546c158aab09995820ef6.webp&w=3840"
+          alt="Match photograph">
+      </div>
+
+      <div class="gallery-item reveal" data-gallery="3">
+        <img loading="lazy"
+          src="https://www.bcci.tv/_next/image?q=75&url=%2Fcms%2Fphotos%2Fgalleries%2Fmaster%2F4feARvnEvTtYNgoPd6MzXB%2F8c2baf449b8c0dbb66e65488.webp&w=3840"
+          alt="Captains with trophy">
+      </div>
+
+      <div class="gallery-item reveal" data-gallery="4">
+        <img loading="lazy"
+          src="https://srilankacricket.lk/storage/2024/11/Pallekele-Ground_Sri-Lanka-Flag__DSC9746x.jpg"
+          alt="Sri Lankan flag at cricket stadium">
+      </div>
+
+      <div class="gallery-item reveal" data-gallery="5">
+        <img loading="lazy"
+          src="https://upload.wikimedia.org/wikipedia/commons/f/fe/RDICS.jpg"
+          alt="Sri Lankan cricket stadium">
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <a class="btn btn-outline"
+         href="https://www.bcci.tv/photos/india-vs-sri-lanka-2026-1st-odi"
+         target="_blank" rel="noopener noreferrer">
+        <span data-i18n="officialGallery">VIEW OFFICIAL PHOTO GALLERY</span> ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CELEBRATION -->
+
+<section class="celebration">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container reveal" style="position:relative;z-index:2">
+
+    <span class="eyebrow" data-i18n="celebrationEyebrow">THIS IS OUR MOMENT</span>
+
+    <h2>
+      <span data-i18n="celebrationLine1">SRI LANKA.</span><br>
+      <span data-i18n="celebrationLine2">OUR PRIDE.</span>
+    </h2>
+
+    <p data-i18n="celebrationDescription">
+      A nation united by cricket. A victory worth celebrating. The roar of Sri Lanka lives on.
+    </p>
+
+    <button class="celebrate-button" id="celebrateButton">
+      ✦ <span data-i18n="celebrateButton">CELEBRATE THE VICTORY</span> ✦
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div>
+        <div class="footer-brand">SRI LANKA <span>✦</span></div>
+        <p class="footer-note" data-i18n="footerDescription">
+          A digital celebration of a memorable Sri Lankan cricket victory.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home" data-i18n="navHome">HOME</a>
+        <a href="#victory" data-i18n="navVictory">VICTORY</a>
+        <a href="#official" data-i18n="navOfficial">CRICKET HUB</a>
+        <a href="https://srilankacricket.lk/" target="_blank" rel="noopener noreferrer">SLC ↗</a>
+        <a href="https://www.icc-cricket.com/" target="_blank" rel="noopener noreferrer">ICC ↗</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 <strong>CTRJ ELECTRONICS TEAM</strong></span>
+      <span data-i18n="footerRight">MADE WITH SRI LANKAN PRIDE 🇱🇰</span>
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImage" src="" alt="Selected gallery photograph">
+  <div class="lightbox-caption" data-i18n="lightboxCaption">OFFICIAL MATCH PHOTOGRAPH</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================
+   LANGUAGE SYSTEM
+===================================== */
+
+const translations = {
+  en: {
+    navHome: "HOME",
+    navVictory: "VICTORY",
+    navPlayers: "HEROES",
+    navMoments: "MOMENTS",
+    navOfficial: "CRICKET HUB",
+    navGallery: "GALLERY",
+
+    heroKicker: "A NIGHT TO REMEMBER",
+    heroLine1: "WE CAME.",
+    heroLine2: "WE FOUGHT.",
+    heroLine3: "WE WON.",
+    heroDescription: "One unforgettable victory. One proud nation. A moment that belongs to Sri Lanka.",
+    exploreVictory: "EXPLORE THE VICTORY",
+    watchHighlights: "WATCH HIGHLIGHTS",
+    heroBottomLeft: "13 DECEMBER 2026 · INDIA VS SRI LANKA",
+    scrollText: "SCROLL TO EXPLORE",
+    flagText: "ONE TEAM · ONE NATION · ONE ROAR",
+
+    matchLabel: "1ST ODI · MATCH RESULT",
+    winLabel: "✓ SRI LANKA WON",
+    sriLanka: "SRI LANKA",
+    india: "INDIA",
+    matchResult: "SRI LANKA WON BY 6 WICKETS",
+    matchDate: "13 DECEMBER 2026 · VISAKHAPATNAM",
+
+    victoryEyebrow: "THE MOMENT",
+    victoryTitle: "A VICTORY THAT<br>WILL BE REMEMBERED.",
+    victoryDescription: "Sri Lanka produced a remarkable run chase against India, reaching the target with six wickets remaining. A memorable performance from the batting lineup made this a special day for Sri Lankan cricket.",
+    partnership: "RUN PARTNERSHIP",
+    wickets: "WICKETS REMAINING",
+    oversLabel: "OVERS PLAYED",
+    officialScorecard: "OFFICIAL SCORECARD",
+
+    heroesEyebrow: "THE STARS OF THE DAY",
+    heroesTitle: "THE HEROES",
+    heroesDescription: "Two incredible innings. One unforgettable partnership. A performance that helped shape the victory.",
+    batterLabel: "BATTER",
+    kusalNote: "A brilliant century under pressure.",
+    pavanNote: "A remarkable innings in a match-winning partnership.",
+
+    momentsEyebrow: "THE NUMBERS THAT MATTER",
+    momentsTitle: "MOMENTS OF GLORY",
+    momentsDescription: "A few numbers that tell the story of an extraordinary match.",
+    partnershipMoment: "THE PARTNERSHIP",
+    partnershipTitle: "243 RUNS TOGETHER.",
+    partnershipDescription: "Kusal Mendis and Pavan Rathnayake combined for a remarkable third-wicket partnership that powered Sri Lanka towards the target.",
+    kusalStat: "KUSAL MENDIS · RUNS",
+    pavanStat: "PAVAN RATHNAYAKE · RUNS",
+
+    hubEyebrow: "FOLLOW THE GAME",
+    hubTitle: "CRICKET HUB",
+    hubDescription: "Get match information, official updates, cricket news and videos directly from trusted cricket organisations.",
+    liveScoreTitle: "Live Scores & Fixtures",
+    liveScoreDescription: "Follow international cricket scores, fixtures and match results through the ICC.",
+    slcTitle: "Sri Lanka Cricket",
+    slcDescription: "Official Sri Lanka Cricket announcements, news, team updates and media.",
+    iccNewsTitle: "ICC Cricket News",
+    iccNewsDescription: "International cricket news, reports and official announcements.",
+    bcciTitle: "BCCI Official",
+    bcciDescription: "Official match information, videos, galleries and Indian cricket updates.",
+    highlightsTitle: "Match Highlights",
+    highlightsDescription: "Watch the official video highlights of the India vs Sri Lanka match.",
+    cricketHistoryTitle: "Sri Lankan Cricket",
+    cricketHistoryDescription: "Explore more about Sri Lankan cricket through this external reference.",
+    visitOfficial: "VISIT OFFICIAL WEBSITE ↗",
+    watchVideo: "WATCH VIDEO ↗",
+    readMore: "READ MORE ↗",
+
+    galleryEyebrow: "CAPTURED MOMENTS",
+    galleryTitle: "THE GALLERY",
+    galleryDescription: "Selected match photographs from the official BCCI gallery.",
+    officialGallery: "VIEW OFFICIAL PHOTO GALLERY",
+    lightboxCaption: "OFFICIAL MATCH PHOTOGRAPH",
+
+    celebrationEyebrow: "THIS IS OUR MOMENT",
+    celebrationLine1: "SRI LANKA.",
+    celebrationLine2: "OUR PRIDE.",
+    celebrationDescription: "A nation united by cricket. A victory worth celebrating. The roar of Sri Lanka lives on.",
+    celebrateButton: "CELEBRATE THE VICTORY",
+
+    footerDescription: "A digital celebration of a memorable Sri Lankan cricket victory.",
+    footerRight: "MADE WITH SRI LANKAN PRIDE 🇱🇰",
+    celebrationToast: "🇱🇰 SRI LANKA! OUR PRIDE!",
+    languageToast: "Language changed to English."
+  },
+
+  si: {
+    navHome: "මුල් පිටුව",
+    navVictory: "ජයග්‍රහණය",
+    navPlayers: "වීරයන්",
+    navMoments: "විශේෂ අවස්ථා",
+    navOfficial: "ක්‍රිකට් තොරතුරු",
+    navGallery: "ඡායාරූප",
+
+    heroKicker: "අමතක නොවන රාත්‍රියක්",
+    heroLine1: "අපි ආවා.",
+    heroLine2: "අපි සටන් කළා.",
+    heroLine3: "අපි දිනුවා.",
+    heroDescription: "අමතක නොවන ජයග්‍රහණයක්. ආඩම්බර ජාතියක්. ශ්‍රී ලංකාවටම අයිති විශේෂ මොහොතක්.",
+    exploreVictory: "ජයග්‍රහණය බලන්න",
+    watchHighlights: "තරගයේ විශේෂ අවස්ථා",
+    heroBottomLeft: "2026 දෙසැම්බර් 13 · ඉන්දියාව සහ ශ්‍රී ලංකාව",
+    scrollText: "පහළට යන්න",
+    flagText: "එකම කණ්ඩායම · එකම ජාතිය · එකම හඬ",
+
+    matchLabel: "පළමු එක්දින තරගය · ප්‍රතිඵලය",
+    winLabel: "✓ ශ්‍රී ලංකාවට ජය",
+    sriLanka: "ශ්‍රී ලංකාව",
+    india: "ඉන්දියාව",
+    matchResult: "ශ්‍රී ලංකාවට කඩුලු 6ක ජයක්",
+    matchDate: "2026 දෙසැම්බර් 13 · විශාඛාපට්නම්",
+
+    victoryEyebrow: "ඒ විශේෂ මොහොත",
+    victoryTitle: "මතකයේ රැඳෙන<br>ජයග්‍රහණයක්.",
+    victoryDescription: "ඉන්දියාවට එරෙහිව විශිෂ්ට ලකුණු හඹා යාමක නිරත වූ ශ්‍රී ලංකාව කඩුලු 6ක් ඉතිරිව තිබියදී ජයග්‍රාහී ඉලක්කය පසු කළා. පිතිකරණ අංශයේ විශිෂ්ට දක්ෂතාවක් නිසා එය ශ්‍රී ලංකා ක්‍රිකට් වෙනුවෙන් විශේෂ දිනයක් බවට පත්වුණා.",
+    partnership: "ලකුණු සබඳතාව",
+    wickets: "ඉතිරි කඩුලු",
+    oversLabel: "පන්දුවාර",
+    officialScorecard: "නිල ලකුණු පුවරුව",
+
+    heroesEyebrow: "එදා තරු",
+    heroesTitle: "අපේ වීරයෝ",
+    heroesDescription: "විශිෂ්ට ඉනිම් දෙකක්. අමතක නොවන සබඳතාවක්. ජයග්‍රහණයට මඟ පෑදූ දක්ෂතාවක්.",
+    batterLabel: "පිතිකරු",
+    kusalNote: "අභියෝගාත්මක අවස්ථාවක විශිෂ්ට ශතකයක්.",
+    pavanNote: "ජයග්‍රාහී සබඳතාවක විශිෂ්ට ඉනිමක්.",
+
+    momentsEyebrow: "වැදගත් සංඛ්‍යාලේඛන",
+    momentsTitle: "ජයග්‍රහණයේ මතක",
+    momentsDescription: "විශේෂ තරගයක කතාව කියන සංඛ්‍යාලේඛන කිහිපයක්.",
+    partnershipMoment: "එම සබඳතාව",
+    partnershipTitle: "එකට ලකුණු 243ක්.",
+    partnershipDescription: "කුසල් මෙන්ඩිස් සහ පවන් රත්නායක එක්ව ගොඩනැගූ තෙවැනි කඩුල්ලේ විශිෂ්ට සබඳතාව ශ්‍රී ලංකාවට ඉලක්කය කරා යාමට විශාල ශක්තියක් වුණා.",
+    kusalStat: "කුසල් මෙන්ඩිස් · ලකුණු",
+    pavanStat: "පවන් රත්නායක · ලකුණු",
+
+    hubEyebrow: "ක්‍රිකට් සමඟ රැඳෙන්න",
+    hubTitle: "ක්‍රිකට් තොරතුරු",
+    hubDescription: "විශ්වාසදායක ක්‍රිකට් ආයතනවලින් තරග තොරතුරු, නිල යාවත්කාලීන කිරීම්, පුවත් සහ වීඩියෝ ලබාගන්න.",
+    liveScoreTitle: "සජීවී ලකුණු සහ තරග",
+    liveScoreDescription: "ICC වෙබ් අඩවියෙන් ජාත්‍යන්තර ක්‍රිකට් ලකුණු, තරග කාලසටහන් සහ ප්‍රතිඵල බලන්න.",
+    slcTitle: "ශ්‍රී ලංකා ක්‍රිකට්",
+    slcDescription: "ශ්‍රී ලංකා ක්‍රිකට් නිල නිවේදන, පුවත්, කණ්ඩායම් තොරතුරු සහ මාධ්‍ය.",
+    iccNewsTitle: "ICC ක්‍රිකට් පුවත්",
+    iccNewsDescription: "ජාත්‍යන්තර ක්‍රිකට් පුවත්, වාර්තා සහ නිල නිවේදන.",
+    bcciTitle: "BCCI නිල වෙබ් අඩවිය",
+    bcciDescription: "තරග තොරතුරු, වීඩියෝ, ඡායාරූප සහ ඉන්දීය ක්‍රිකට් යාවත්කාලීන කිරීම්.",
+    highlightsTitle: "තරගයේ විශේෂ අවස්ථා",
+    highlightsDescription: "ඉන්දියාව සහ ශ්‍රී ලංකාව අතර තරගයේ නිල වීඩියෝ විශේෂ අවස්ථා නරඹන්න.",
+    cricketHistoryTitle: "ශ්‍රී ලංකා ක්‍රිකට්",
+    cricketHistoryDescription: "ශ්‍රී ලංකා ක්‍රිකට් පිළිබඳ වැඩිදුර තොරතුරු මෙම බාහිර යොමුවෙන් කියවන්න.",
+    visitOfficial: "නිල වෙබ් අඩවියට යන්න ↗",
+    watchVideo: "වීඩියෝව නරඹන්න ↗",
+    readMore: "වැඩිදුර කියවන්න ↗",
+
+    galleryEyebrow: "සේයාරුවට නැගුණු මොහොත",
+    galleryTitle: "ඡායාරූප එකතුව",
+    galleryDescription: "BCCI නිල ඡායාරූප එකතුවෙන් තෝරාගත් තරග ඡායාරූප.",
+    officialGallery: "නිල ඡායාරූප එකතුව බලන්න",
+    lightboxCaption: "නිල තරග ඡායාරූපය",
+
+    celebrationEyebrow: "මේ අපේ මොහොතයි",
+    celebrationLine1: "ශ්‍රී ලංකාව.",
+    celebrationLine2: "අපේ අභිමානය.",
+    celebrationDescription: "ක්‍රිකට් නිසා එකතු වූ ජාතියක්. සමරන්න වටින ජයග්‍රහණයක්. ශ්‍රී ලංකාවේ ජයඝෝෂාව තවමත් ඇසෙනවා.",
+    celebrateButton: "ජයග්‍රහණය සමරමු",
+
+    footerDescription: "ශ්‍රී ලංකාවේ අමතක නොවන ක්‍රිකට් ජයග්‍රහණයක් වෙනුවෙන් නිර්මාණය කළ ඩිජිටල් සැමරුමක්.",
+    footerRight: "ශ්‍රී ලාංකික අභිමානයෙන් 🇱🇰",
+    celebrationToast: "🇱🇰 ශ්‍රී ලංකාව! අපේ අභිමානය!",
+    languageToast: "භාෂාව සිංහලට මාරු කළා."
+  }
+};
+
+/* =====================================
+   LANGUAGE SWITCH
+===================================== */
+
+let currentLanguage = "en";
+
+const languageButton = document.getElementById("languageButton");
+
+function applyLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    const value = translations[language][key];
+
+    if (value !== undefined) {
+      element.innerHTML = value;
+    }
+  });
+
+  languageButton.textContent = language === "en" ? "සිංහල" : "English";
+
+  try {
+    localStorage.setItem("victory-language", language);
+  } catch (error) {
+    // Language still works if browser storage is unavailable.
+  }
+}
+
+languageButton.addEventListener("click", () => {
+  const nextLanguage = currentLanguage === "en" ? "si" : "en";
+  applyLanguage(nextLanguage);
+
+  showToast(
+    translations[nextLanguage].languageToast
+  );
+});
+
+try {
+  const savedLanguage = localStorage.getItem("victory-language");
+  if (savedLanguage === "si" || savedLanguage === "en") {
+    applyLanguage(savedLanguage);
+  }
+} catch (error) {
+  applyLanguage("en");
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+const navbar = document.getElementById("navbar");
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+menuButton.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuButton.textContent = isOpen ? "×" : "☰";
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.textContent = "☰";
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+/* =====================================
+   TOAST MESSAGE
+===================================== */
+
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+/* =====================================
+   GALLERY LIGHTBOX
+===================================== */
+
+const galleryItems = Array.from(
+  document.querySelectorAll(".gallery-item")
+);
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxClose = document.getElementById("lightboxClose");
+
+let activeGalleryIndex = 0;
+
+function openGallery(index) {
+  activeGalleryIndex = index;
+
+  const image = galleryItems[index].querySelector("img");
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+
+  lightbox.classList.add("active");
+  document.body.classList.add("no-scroll");
+}
+
+function closeGallery() {
+  lightbox.classList.remove("active");
+  document.body.classList.remove("no-scroll");
+}
+
+galleryItems.forEach((item, index) => {
+  item.addEventListener("click", () => {
+    openGallery(index);
+  });
+});
+
+lightboxClose.addEventListener("click", closeGallery);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeGallery();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeGallery();
+  }
+
+  if (event.key === "ArrowRight" && lightbox.classList.contains("active")) {
+    activeGalleryIndex = (activeGalleryIndex + 1) % galleryItems.length;
+    openGallery(activeGalleryIndex);
+  }
+
+  if (event.key === "ArrowLeft" && lightbox.classList.contains("active")) {
+    activeGalleryIndex =
+      (activeGalleryIndex - 1 + galleryItems.length) % galleryItems.length;
+    openGallery(activeGalleryIndex);
+  }
+});
+
+/* =====================================
+   CELEBRATION CONFETTI
+===================================== */
+
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame = null;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createConfetti() {
+  const rect = canvas.getBoundingClientRect();
+
+  const colors = [
+    "#e8c66d",
+    "#fff0b3",
+    "#ffffff",
+    "#2b9c58",
+    "#d89d34"
+  ];
+
+  for (let i = 0; i < 180; i++) {
+    particles.push({
+      x: Math.random() * rect.width,
+      y: -Math.random() * rect.height,
+      size: Math.random() * 6 + 3,
+      speed: Math.random() * 3 + 1.5,
+      drift: (Math.random() - .5) * 2.5,
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - .5) * 8,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: Math.random() * 180 + 100
+    });
+  }
+}
+
+function drawConfetti() {
+  const rect = canvas.getBoundingClientRect();
+
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  particles.forEach((particle, index) => {
+    particle.y += particle.speed;
+    particle.x += particle.drift;
+    particle.rotation += particle.rotationSpeed;
+    particle.life--;
+
+    ctx.save();
+    ctx.translate(particle.x, particle.y);
+    ctx.rotate(particle.rotation * Math.PI / 180);
+    ctx.fillStyle = particle.color;
+    ctx.fillRect(
+      -particle.size / 2,
+      -particle.size / 2,
+      particle.size,
+      particle.size * .65
+    );
+    ctx.restore();
+
+    if (particle.y > rect.height + 20 || particle.life <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+
+  if (particles.length > 0) {
+    animationFrame = requestAnimationFrame(drawConfetti);
+  } else {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+}
+
+function celebrate() {
+  createConfetti();
+
+  if (!animationFrame) {
+    drawConfetti();
+  }
+
+  showToast(translations[currentLanguage].celebrationToast);
+}
+
+document.getElementById("celebrateButton")
+  .addEventListener("click", celebrate);
+
+/* =====================================
+   IMAGE FALLBACK
+===================================== */
+
+document.querySelectorAll("img").forEach(img => {
+  img.addEventListener("error", () => {
+    img.style.opacity = ".25";
+    img.style.background = "#173725";
+  });
+});
+
+/* =====================================
+   INITIAL PAGE SETUP
+===================================== */
+
+window.addEventListener("load", () => {
+  document.body.classList.add("loaded");
+});
+
+/* =====================================
+   SHARE WEBSITE
+===================================== */
+
+async function shareWebsite() {
+  const shareData = {
+    title: "Sri Lanka - The Victory",
+    text: "Celebrating Sri Lanka's memorable cricket victory!",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("Website link copied!");
+    } else {
+      showToast("Copy the website address from your browser.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      showToast("Unable to share right now.");
+    }
+  }
+}
+</script>
+
+</body>
+</html>
